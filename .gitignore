@@ -1,0 +1,29 @@
+# Local dependencies and build output
+node_modules/
+dist/
+coverage/
+.wrangler/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local environment and sensitive data
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.backup
+*.bak
+*.zip
+*.toml.local
+wrangler.local.jsonc
+exports/

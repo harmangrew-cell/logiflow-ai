@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiFlow AI | Logistics Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <h1>LogiFlow <span>AI</span></h1>
+            <p>Infrastructure Logistics Intelligence</p>
+        </div>
+        <div class="workspace">Demo Workspace</div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="eyebrow">OPERATIONS CONTROL CENTER</p>
+            <h2>Logistics Overview</h2>
+            <p>Monitor shipments, identify risks and make
+            intelligent operational decisions.</p>
+            <p id="demo-snapshot-note" class="demo-snapshot-note" hidden></p>
+        </section>
+
+        <section class="metrics">
+            <div class="metric-card">
+                <p>Active Shipments</p>
+                <h2 id="active-count">—</h2>
+                <small>Across the network</small>
+            </div>
+
+            <div class="metric-card">
+                <p>At-Risk Shipments</p>
+                <h2 id="risk-count" class="danger">—</h2>
+                <small>Require attention</small>
+            </div>
+
+            <div class="metric-card">
+                <p>On-Time Delivery</p>
+                <h2 id="on-time-rate" class="success">—</h2>
+                <small>Delivered shipments</small>
+            </div>
+
+            <div class="metric-card">
+                <p>Critical Deployments</p>
+                <h2 id="critical-count" class="warning">—</h2>
+                <small>High-priority active shipments</small>
+            </div>
+        </section>
+<!-- Priority Action Center -->
+<section class="priority-action-center">
+
+    <div class="priority-center-header">
+        <div>
+            <span class="section-eyebrow">
+                EXCEPTION MANAGEMENT
+            </span>
+
+            <h2>Priority Action Center</h2>
+
+            <p>
+                Operational exceptions ranked by urgency
+                and shipment priority.
+            </p>
+        </div>
+
+        <span id="exception-count"
+              class="exception-count">
+            0 open exceptions
+        </span>
+    </div>
+
+    <div id="priority-action-list"
+         class="priority-action-list"
+         aria-live="polite">
+
+        <p class="empty-exceptions">
+            Evaluating shipment exceptions...
+        </p>
+
+    </div>
+
+    <section id="ai-drafts-panel" class="ai-drafts-panel" aria-labelledby="ai-drafts-title" hidden>
+        <div class="ai-drafts-header">
+            <div>
+                <h3 id="ai-drafts-title">AI corrective action drafts</h3>
+                <p id="ai-drafts-context"></p>
+            </div>
+            <button id="dismiss-ai-drafts" type="button" class="clear-action-filters">Dismiss drafts</button>
+        </div>
+        <p id="ai-drafts-status" role="status" aria-live="polite"></p>
+        <div id="ai-drafts-list" class="ai-drafts-list"></div>
+    </section>
+
+</section>
+<!-- Corrective Action Tracker -->
+<section class="corrective-action-center">
+
+    <div class="action-center-header">
+
+        <div>
+            <span class="section-eyebrow">
+                WORKFLOW MANAGEMENT
+            </span>
+
+            <h2>Corrective Action Tracker</h2>
+
+            <p>
+                Assign, monitor and resolve
+                operational exceptions.
+            </p>
+        </div>
+
+        <button
+            id="create-action-button"
+            class="create-action-button"
+            type="button"
+        >
+            + Create Action
+        </button>
+
+    </div>
+
+    <div class="action-metrics">
+		<div class="action-metric">
+    <span>Total Actions</span>
+    <strong id="total-action-count">0</strong>
+</div>
+
+        <div class="action-metric">
+            <span>Open Actions</span>
+            <strong id="open-action-count">0</strong>
+        </div>
+
+        <div class="action-metric">
+            <span>In Progress</span>
+            <strong id="in-progress-action-count">0</strong>
+        </div>
+
+        <div class="action-metric">
+            <span>Overdue</span>
+            <strong id="overdue-action-count">0</strong>
+        </div>
+
+        <div class="action-metric">
+            <span>Resolved</span>
+            <strong id="resolved-action-count">0</strong>
+        </div>
+
+    </div>
+
+    <div class="action-toolbar">
+        <div class="action-search-field">
+            <label for="action-search">Search actions</label>
+            <input id="action-search" type="search"
+                placeholder="Shipment, action or stakeholder">
+        </div>
+        <div class="action-filter-field">
+            <label for="action-status-filter">Filter by status</label>
+            <select id="action-status-filter">
+                <option value="All">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Overdue">Overdue (any unresolved status)</option>
+            </select>
+        </div>
+        <button id="clear-action-filters" type="button" class="clear-action-filters">Clear filters</button>
+    </div>
+    <p class="action-results-count" id="action-results-count" role="status"></p>
+
+    <div
+        id="corrective-action-list"
+        class="corrective-action-list"
+        aria-live="polite"
+    >
+
+        <p class="empty-actions">
+            Loading corrective actions…
+        </p>
+
+    </div>
+
+</section>
+<section class="report-center" aria-labelledby="report-heading">
+    <div class="report-header">
+        <div>
+            <span class="section-eyebrow">MANAGEMENT REPORTING</span>
+            <h2 id="report-heading">Operational Performance Report</h2>
+            <p>Current workspace snapshot · All saved actions, regardless of tracker filters.</p>
+        </div>
+        <div class="report-controls">
+            <button type="button" id="report-export-csv" class="clear-action-filters" disabled>Export actions CSV</button>
+            <button type="button" id="report-export-summary" class="clear-action-filters" disabled>Export report</button>
+        </div>
+    </div>
+    <p id="report-status" class="report-status" role="status">Loading action records…</p>
+    <div class="report-metrics">
+        <div class="report-metric"><span>Completion rate</span><strong id="report-completion">—</strong><small id="report-completion-detail">Resolved / total saved actions</small></div>
+        <div class="report-metric"><span>Avg. resolution time</span><strong id="report-resolution">—</strong><small id="report-resolution-detail">Resolved actions with valid timestamps</small></div>
+        <div class="report-metric"><span>On-time resolution</span><strong id="report-on-time">—</strong><small id="report-on-time-detail">Resolved by recorded due date</small></div>
+        <div class="report-metric"><span>Overdue backlog</span><strong id="report-overdue">—</strong><small id="report-overdue-detail">Overdue unresolved actions</small></div>
+    </div>
+    <div class="report-grid">
+        <section class="report-panel">
+            <h3>Action status breakdown</h3>
+            <div id="report-action-breakdown"></div>
+            <h3 class="report-subheading">Active shipment exceptions</h3>
+            <div id="report-exception-breakdown"></div>
+            <p class="report-note">Current shipment snapshot only; historical exception trends are not yet tracked.</p>
+        </section>
+        <section class="report-panel">
+            <h3>Stakeholder accountability</h3>
+            <div class="table-wrapper">
+                <table class="report-table">
+                    <thead><tr><th scope="col">Stakeholder</th><th scope="col">Total</th><th scope="col">Open</th><th scope="col">In Progress</th><th scope="col">Overdue</th><th scope="col">Resolved</th></tr></thead>
+                    <tbody id="report-stakeholders"><tr><td colspan="6">Loading…</td></tr></tbody>
+                </table>
+            </div>
+            <p class="report-note">Overdue overlaps open and in-progress actions. Sorted by overdue count, then outstanding workload.</p>
+        </section>
+    </div>
+    <section class="report-panel report-ai-panel">
+        <div class="report-header">
+            <div><h3>AI executive summary</h3><p>Summarize the current metrics and recommend management priorities.</p></div>
+            <button type="button" id="report-generate-summary" class="create-action-button" disabled>Generate summary with AI</button>
+        </div>
+        <p id="report-ai-status" role="status" class="report-status">Generate a management summary when the data is ready.</p>
+        <div id="report-ai-summary" class="report-ai-summary" hidden></div>
+    </section>
+</section>
+        <section class="dashboard">
+
+            <div class="panel shipment-panel">
+                <h2>Shipment Tracker</h2>
+                <p>Infrastructure hardware movements</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shipment ID</th>
+                                <th>Destination</th>
+                                <th>Hardware</th>
+                                <th>ETA</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+								<th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipment-table">
+                            <tr>
+                                <td colspan="7">
+                                    Awaiting shipment data
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel assistant-panel">
+<div class="assistant-header">
+    <div>
+        <h2>AI Operations Assistant</h2>
+        <p>Your intelligent logistics copilot</p>
+    </div>
+
+    <button
+        id="new-conversation-button"
+        class="new-conversation-button"
+        type="button"
+    >
+        + New Conversation
+    </button>
+</div>
+
+                <div id="chat-messages" class="chat-messages"
+                     aria-live="polite">
+                    <div class="message assistant">
+                        Welcome to LogiFlow AI.
+I can analyze shipment risks,
+prioritize exceptions and recommend
+actionable logistics solutions.
+How can I assist you today?
+                    </div>
+                </div>
+
+                <div class="suggested-prompts">
+                    <button class="prompt-button">
+                        Which shipments are at risk?
+                    </button>
+                    <button class="prompt-button">
+                        Prioritize delayed shipments
+                    </button>
+                    <button class="prompt-button">
+                        Draft an escalation update
+                    </button>
+                </div>
+
+                <form id="chat-form">
+    <label for="chat-input">Ask the assistant</label>
+    <input
+        id="chat-input"
+        type="text"
+        placeholder="Ask about shipments, risks or delays..."
+        autocomplete="off"
+        required
+    >
+    <button id="send-button" type="submit">
+        Send
+    </button>
+</form>
+            </div>
+
+        </section>
+
+        <footer>
+            LogiFlow AI | Built on Cloudflare |
+            Fictional demonstration data
+        </footer>
+
+    </main>
+
+    <script src="app.js" defer></script>
+<!-- Corrective Action Form -->
+<dialog id="action-dialog" class="action-dialog" aria-labelledby="action-dialog-title">
+
+    <form id="corrective-action-form">
+
+        <div class="action-dialog-header">
+
+            <div>
+                <h2 id="action-dialog-title">
+                    Create Corrective Action
+                </h2>
+
+                <p>
+                    Assign an action to address
+                    an operational exception.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="close-action-dialog"
+                class="close-dialog-button"
+                aria-label="Close form"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <input
+            type="hidden"
+            id="action-id"
+        >
+
+        <div class="action-form-field">
+
+            <label for="action-shipment">
+                Shipment
+            </label>
+
+            <select
+                id="action-shipment"
+                required
+            >
+                <option value="">
+                    Select a shipment
+                </option>
+            </select>
+
+        </div>
+
+        <div class="action-form-field">
+
+            <label for="action-description">
+                Corrective Action
+            </label>
+
+            <textarea
+                id="action-description"
+                rows="3"
+                maxlength="1000"
+                placeholder="Describe the corrective action..."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="action-form-field">
+
+            <label for="action-owner">
+                Responsible Stakeholder
+            </label>
+
+            <input
+                type="text"
+                id="action-owner"
+                maxlength="150"
+                placeholder="e.g. Logistics Manager"
+                required
+            >
+
+        </div>
+
+        <div class="action-form-row">
+
+            <div class="action-form-field">
+
+                <label for="action-due-date">
+                    Due Date
+                </label>
+
+                <input
+                    type="date"
+                    id="action-due-date"
+                    required
+                >
+
+            </div>
+
+            <div class="action-form-field">
+
+                <label for="action-status">
+                    Status
+                </label>
+
+                <select id="action-status" required>
+                    <option value="Open">
+                        Open
+                    </option>
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="action-form-field">
+
+            <label for="action-notes">
+                Progress Notes (Optional)
+            </label>
+
+            <textarea
+                id="action-notes"
+                rows="4"
+                maxlength="2000"
+                placeholder="Add progress updates or relevant details..."
+            ></textarea>
+
+        </div>
+
+        <div class="action-dialog-footer">
+
+            <button
+                type="button"
+                id="cancel-action-button"
+                class="cancel-action-button"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                id="save-action-button"
+                class="save-action-button"
+            >
+                Create Action
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+</body>
+</html>
